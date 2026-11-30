@@ -1,9 +1,3 @@
-<div align="center">
-
-<a href="https://github.com/rtynbirf/polymath-stckg-core"><img src="banner.png" width="100%" alt="polymath-stckg-core — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
-
-</div>
-
 <!--ФОРЖ:МУЗА:НАЧАЛО-->
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/rtynbirf/polymath-stckg-core@main/repo-muse.svg" width="100%" alt="Муза polymath-stckg-core: мастерская ВАЗАРЕРИ · ТУННЕЛЬ, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
@@ -19,8 +13,20 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 180 | 16 | 64 | 2026-11-28 | 1 |
+| 185 | 19 | 78 | 2026-11-30 | 1 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
+# polymath-stckg-core
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/polymath-stckg-core"><img src="banner.png" width="100%" alt="polymath-stckg-core — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+
+
+
 
 # polymath-stckg-core
 
