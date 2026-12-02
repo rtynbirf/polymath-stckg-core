@@ -16,7 +16,7 @@ name: "NIGHTLY · deep independent battery"
 
 on:
   schedule:
-    - cron: "0 3 * * *" # daily 03:00 UTC
+    - cron: "32 5 * * *" # daily 03:00 UTC
   workflow_dispatch:
 
 permissions:
