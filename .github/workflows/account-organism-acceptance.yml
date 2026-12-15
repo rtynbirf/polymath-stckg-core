@@ -1,0 +1,56 @@
+name: account-organism acceptance · ST-CKG Lean bridge
+
+on:
+  push:
+    branches: [test/account-organism-acceptance-2026-12-15]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  specification:
+    name: G7R-0 · specification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Static bridge contract
+        run: python3 scripts/gate_spec.py --json "$RUNNER_TEMP/spec.json"
+
+  lean-kernel:
+    name: G7R-1+2+3 · Lean elaboration and kernel audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Lean 4 build with warnings as errors
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          build: true
+          build-args: --wfail
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Compiled kernel axiom audit
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch v0.1.2 https://github.com/leanprover-community/axiom-audit /tmp/axiom-audit
+          git -C /tmp/axiom-audit fetch -q --unshallow 2>/dev/null || true
+          git -C /tmp/axiom-audit checkout -q 46024e005996495c65ef609368e11ab39c4222e3
+          ( cd /tmp/axiom-audit && elan run leanprover/lean4:v4.28.0 lake build )
+          lake env /tmp/axiom-audit/.lake/build/bin/axiom-audit \
+            --root RequestProject --modules-from RequestProject \
+            --allow propext,Classical.choice,Quot.sound --json > "$RUNNER_TEMP/axiom-audit.json"
+      - name: Bridge theorem axiom policy
+        run: python3 scripts/axiom_gate.py
+      - name: Integrity and theorem existence parity
+        run: |
+          ./scripts/check_integrity.sh
+          ./scripts/verify_theorems.sh
