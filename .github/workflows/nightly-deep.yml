@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build oleans (Mathlib cache)
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           auto-config: false
           build: true
@@ -48,7 +48,7 @@ jobs:
       # HARD GATES FIRST — their results must never be skipped due to a
       # failure of the experimental checker below.
       - name: "leanchecker — kernel re-check of every module (hard gate)"
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
 
         with:
           auto-config: false
@@ -81,7 +81,7 @@ jobs:
       # independent kernel gate.
       - name: "nanoda — independent Rust type checker (experimental, sorry forbidden)"
         continue-on-error: true
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           auto-config: false
           nanoda: true
